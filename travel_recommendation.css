@@ -1,0 +1,188 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Arial", sans-serif;
+  }
+  
+  body {
+    background-color: #f5f5f5;
+  }
+  
+  /* NAVBAR */
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #0077b6;
+    color: white;
+    padding: 10px 20px;
+  }
+  
+  .navbar .logo {
+    font-weight: bold;
+    font-size: 22px;
+  }
+  
+  .navbar ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+  }
+  
+  .navbar a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+  }
+  
+  .search-bar {
+    display: flex;
+    gap: 10px;
+  }
+  
+  .search-bar input {
+    padding: 6px;
+    border-radius: 4px;
+    border: none;
+  }
+  
+  .search-bar button {
+    background: #0096c7;
+    color: white;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  
+  /* PAGES */
+  .page {
+    display: none;
+    padding: 40px;
+    min-height: 80vh;
+  }
+  
+  .page.active {
+    display: block;
+  }
+  
+  /* HOME */
+  #home {
+    background: url("./sydny.jpg")
+      no-repeat center center/cover;
+    color: white;
+    text-align: center;
+    height: 90vh;
+  }
+  
+  .home-content {
+    background-color: rgba(0, 0, 0, 0.5);
+    margin: 100px auto;
+    padding: 30px;
+    max-width: 600px;
+    border-radius: 10px;
+  }
+  
+  .social-icons span {
+    font-size: 28px;
+    margin: 10px;
+    cursor: pointer;
+  }
+  
+  /* ABOUT */
+  #about {
+    background: url("./sydny.jpg")
+      no-repeat center center/cover;
+      color: white;
+    text-align: center;
+    height: 90vh;
+  }
+  
+  .team {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 30px;
+  }
+  
+  .member {
+    background: #caf0f8;
+    padding: 20px;
+    border-radius: 10px;
+    width: 200px;
+  }
+  
+  /* CONTACT */
+  #contact {
+    background: url("./sydny.jpg")
+      no-repeat center center/cover;
+      color: white;
+    text-align: center;
+    height: 90vh;
+  }
+  
+  #contact form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 300px;
+    margin: 20px auto;
+  }
+  
+  #contact input,
+  #contact textarea {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+  }
+  
+  #contact button {
+    background-color: #0077b6;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  
+  /* RESULTS */
+  .results {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 30px;
+    gap: 20px;
+  }
+  
+  .result-card {
+    background-color: rgba(255, 255, 255, 0.9);
+    color: #333;
+    width: 250px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+  }
+  
+  .result-card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+  }
+  
+  .result-card h3 {
+    margin: 10px;
+  }
+  
+  .result-card p {
+    margin: 0 10px 10px;
+    font-size: 14px;
+  }
+  
+  .time-info {
+    font-size: 13px;
+    color: #0077b6;
+    text-align: center;
+    margin-bottom: 10px;
+  }
+  
