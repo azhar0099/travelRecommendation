@@ -1,82 +1,259 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TravelBloom</title>
-  <link rel="stylesheet" href="travel_recommendation.css" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>TravelBloom - Explore Dream Destinations</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+  />
+
+  <style>
+    :root{
+      --accent:#0f8f86;
+      --dark:#1f2a2a;
+      --muted:rgba(255,255,255,0.85);
+    }
+    *{box-sizing:border-box;font-family:'Poppins',system-ui,Arial,Helvetica,sans-serif}
+    body,html{height:100%;margin:0}
+
+    /* NAVBAR */
+    .navbar{
+      position:fixed;top:0;left:0;right:0;height:72px;display:flex;align-items:center;justify-content:space-between;padding:12px 36px;background:linear-gradient(180deg,rgba(12,18,18,0.85),rgba(12,18,18,0.6));z-index:50;color:#fff
+    }
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand .logo{width:44px;height:44px;border-radius:8px;background:#fff;display:flex;align-items:center;justify-content:center;color:var(--dark);font-weight:800}
+    .navlinks{display:flex;gap:22px;align-items:center}
+    .navlinks a{color:#fff;text-decoration:none;font-weight:600}
+
+    /* search */
+    .search-wrap{display:flex;gap:8px;align-items:center}
+    .search-wrap input[type="search"]{padding:8px 12px;border-radius:22px;border:1px solid rgba(255,255,255,0.15);min-width:260px;background:rgba(255,255,255,0.06);color:#fff}
+    .btn{padding:8px 14px;border-radius:8px;border:0;background:var(--accent);color:#fff;cursor:pointer;font-weight:600}
+    .btn.reset{background:rgba(255,255,255,0.12)}
+
+    /* full page hero */
+    .hero{
+      min-height:100vh;background-image:url('./sydny.jpg');
+      background-size:cover;background-position:center;position:relative;display:flex;align-items:center;padding-top:72px
+    }
+    .overlay{position:absolute;inset:0;background:linear-gradient(90deg, rgba(7,59,58,0.75) 0%, rgba(7,59,58,0.35) 45%, rgba(7,59,58,0.08) 100%)}
+
+    .container{position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:48px}
+    .hero-content{color:var(--muted);display:flex;gap:30px;align-items:flex-start}
+    .left-col{flex:1;max-width:640px;padding-left:28px}
+    .eyebrow{border-left:3px solid rgba(255,255,255,0.35);padding-left:18px;margin-bottom:18px}
+    .eyebrow h1{margin:0;font-size:84px;line-height:0.9;color:#fff;font-weight:800;letter-spacing:1px}
+    .intro{margin-top:18px;background:rgba(255,255,255,0.04);padding:18px;border-radius:6px;color:rgba(255,255,255,0.9)}
+    .cta{margin-top:24px}
+
+    /* social vertical */
+    .social-vertical{
+      position:fixed;
+      left:18px;
+      top:40%;
+      transform:translateY(-50%);
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+      z-index:60;
+    }
+    .social-vertical a{
+      display:inline-flex;
+      width:40px;
+      height:40px;
+      border-radius:50%;
+      align-items:center;
+      justify-content:center;
+      background:rgba(255,255,255,0.08);
+      color:#fff;
+      text-decoration:none;
+      font-size:18px;
+      transition:all 0.3s ease;
+    }
+    .social-vertical a:hover{
+      background:var(--accent);
+      transform:scale(1.1);
+    }
+
+    /* sections */
+    section{padding:120px 0}
+    .about{background-image:url('./sydny.jpg');background-size:cover;background-position:center;position:relative}
+    .about .overlay{background:linear-gradient(180deg, rgba(7,59,58,0.75), rgba(7,59,58,0.5))}
+    .about .content{max-width:1100px;margin:0 auto;color:#fff}
+    .about h2{font-size:72px;margin:0 0 24px;font-weight:800}
+    .about p{background:rgba(255,255,255,0.03);padding:18px;border-radius:6px}
+
+    .team-list{display:flex;gap:22px;margin-top:36px}
+    .team-card{flex:1;background:rgba(255,255,255,0.05);padding:18px;border-radius:10px}
+    .team-card h4{margin:12px 0 6px}
+    .role{display:inline-block;margin-top:8px;padding:8px 14px;border-radius:20px;background:rgba(255,255,255,0.08);font-weight:700}
+
+    /* contact */
+    .contact{min-height:70vh}
+    .contact-grid{display:grid;grid-template-columns:1fr 420px;gap:36px;align-items:center}
+    .contact h2{font-size:72px;color:#fff}
+    .contact form{background:rgba(255,255,255,0.06);padding:22px;border-radius:8px}
+    .field{display:block;margin-bottom:12px}
+    input[type=text],input[type=email],textarea{width:100%;padding:10px;border-radius:6px;border:1px solid rgba(255,255,255,0.12);background:transparent;color:#fff}
+
+    footer{padding:28px;background:#0b1b1b;color:#b7dada;text-align:center}
+
+    .results-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 40px auto;
+  gap: 20px;
+}
+
+.result-card {
+  background: #fff;
+  border-radius: 10px;
+  width: 300px;
+  padding: 15px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  text-align: center;
+  transition: 0.3s ease;
+}
+
+.result-card:hover {
+  transform: translateY(-5px);
+}
+
+.result-img {
+  width: 100%;
+  height: 200px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+/* responsive */
+    @media (max-width:980px){
+      .eyebrow h1{font-size:56px}
+      .navlinks{display:none}
+      .search-wrap{display:none}
+      .contact-grid{grid-template-columns:1fr}
+      .team-list{flex-direction:column}
+      .social-vertical{left:10px}
+    }
+    @media (max-width:520px){
+      .eyebrow h1{font-size:40px}
+    }
+  </style>
 </head>
 <body>
-  <!-- NAVBAR -->
-  <nav class="navbar">
-    <div class="logo">🌍 TravelBloom</div>
-    <ul class="nav-links">
-      <li><a href="#" onclick="showPage('home')">Home</a></li>
-      <li><a href="#" onclick="showPage('about')">About Us</a></li>
-      <li><a href="#" onclick="showPage('contact')">Contact Us</a></li>
-    </ul>
-    <div class="search-bar">
-      <input
-        type="text"
-        id="searchInput"
-        placeholder="Search (beach, temple, country)"
-      />
-      <button onclick="search()">Search</button>
-      <button onclick="clearResults()">Reset</button>
-    </div>
-  </nav>
 
-  <!-- HOME PAGE -->
-  <section id="home" class="page active">
-    <div class="home-content">
-      <h1>Explore the World with TravelBloom</h1>
-      <p>
-        Find your next dream destination! Beaches, Temples, and Cultural Wonders
-        await you.
-      </p>
-      <div class="social-icons">
-        <span>🌐</span>
-        <span>📸</span>
-        <span>✈️</span>
-      </div>
+  <div class="navbar">
+    <div class="brand">
+      <div class="logo">✈️</div>
+      <div style="font-weight:700">TravelBloom</div>
     </div>
-    <div id="results" class="results"></div>
-  </section>
+    <nav class="navlinks">
+      <a href="#home">Home</a>
+      <a href="#about">About Us</a>
+      <a href="#contact">Contact Us</a>
+    </nav>
 
-  <!-- ABOUT US PAGE -->
-  <section id="about" class="page">
-    <h2>About Us</h2>
-    <p>
-      TravelBloom is dedicated to helping travelers discover beautiful places
-      across the globe — from serene beaches to ancient temples.
-    </p>
-    <div class="team">
-      <div class="member">
-        <h3>Azhar Khan</h3>
-        <p>Founder & CEO</p>
-      </div>
-      <div class="member">
-        <h3>Sarah Lee</h3>
-        <p>Marketing Head</p>
-      </div>
-      <div class="member">
-        <h3>John Doe</h3>
-        <p>Travel Expert</p>
+    <div class="search-wrap" role="search">
+      <input id="searchInput" type="search" placeholder="Enter a destination or keyword" aria-label="search">
+      <button id="searchBtn" class="btn">Search</button>
+      <button id="clearBtn" class="btn reset">Reset</button>
+    </div>
+  </div>
+
+  <!-- Social Icons Left -->
+  <div class="social-vertical" aria-hidden="true">
+    <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+    <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+    <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+    <a href="#" title="YouTube"><i class="fab fa-youtube"></i></a>
+  </div>
+
+  <!-- HERO / HOME -->
+  <header id="home" class="hero">
+    <div class="overlay"></div>
+    <div class="container">
+      <div class="hero-content">
+        <div class="left-col">
+          <div class="eyebrow">
+            <h1>EXPLORE<br/>DREAM<br/>DESTINATION</h1>
+          </div>
+          <div class="intro">It encourages exploration of unfamiliar territories, embracing diverse cultures and landscapes, while pursuing the desired destination that captivates the heart and ignites a sense of wonder.</div>
+          <div class="cta"><button class="btn">BOOK NOW</button></div>
+        </div>
       </div>
     </div>
+  </header>
+
+  <!-- RESULTS SECTION -->
+  <section id="results-section">
+    <div id="resultContainer" class="results-container" aria-live="polite"></div>
   </section>
 
-  <!-- CONTACT US PAGE -->
-  <section id="contact" class="page">
-    <h2>Contact Us</h2>
-    <form id="contactForm">
-      <input type="text" placeholder="Your Name" required />
-      <input type="email" placeholder="Your Email" required />
-      <textarea placeholder="Your Message" rows="5" required></textarea>
-      <button type="submit">Submit</button>
-    </form>
+  <!-- ABOUT -->
+  <section id="about" class="about">
+    <div class="overlay"></div>
+    <div class="container content">
+      <h2>ABOUT US</h2>
+      <p>Welcome to Our Company! We are a team of passionate individuals dedicated to providing excellent services/products to our customers. Our mission is to provide the best experience for people traveling to different destinations around the world. Our values include integrity, innovation, customer satisfaction, and teamwork. We believe in putting our customers first and working together to achieve our goals. Feel free to explore our website to learn more about what we offer!</p>
+
+      <div style="margin-top:36px">
+        <h3 style="font-size:48px;margin:0;color:#fff">Our<br/>Team</h3>
+        <div class="team-list">
+          <div class="team-card">
+            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=240&h=160&fit=crop" alt="John Doe" style="width:100%;border-radius:8px">
+            <h4>John Doe</h4>
+            <div class="role">CEO</div>
+            <p style="opacity:0.85">John is responsible for overall strategy and leadership of the company.</p>
+          </div>
+          <div class="team-card">
+            <img src="https://images.unsplash.com/photo-1545996124-1b5b35b4b1c5?w=240&h=160&fit=crop" alt="Celina" style="width:100%;border-radius:8px">
+            <h4>Celina Thomas</h4>
+            <div class="role">Team Lead</div>
+            <p style="opacity:0.85">Celina manages the operations and product teams.</p>
+          </div>
+          <div class="team-card">
+            <img src="https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?w=240&h=160&fit=crop" alt="Mike" style="width:100%;border-radius:8px">
+            <h4>Mike Tysen</h4>
+            <div class="role">Delivery Head</div>
+            <p style="opacity:0.85">Mike is responsible for customer deliveries and logistics.</p>
+          </div>
+        </div>
+      </div>
+    </div>
   </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact" style="background-image:url('./sydny.jpg');background-size:cover;position:relative">
+    <div class="overlay"></div>
+    <div class="container">
+      <div class="contact-grid">
+        <div>
+          <h2>CONTACT US</h2>
+          <p style="color:rgba(255,255,255,0.9)">Get in touch</p>
+        </div>
+        <div>
+          <form id="contactForm" onsubmit="submitForm(event)">
+            <label class="field">Name<br><input type="text" id="name" required placeholder="Your name"></label>
+            <label class="field">Email<br><input type="email" id="email" required placeholder="you@domain.com"></label>
+            <label class="field">Message<br><textarea id="message" rows="6" placeholder="Your message"></textarea></label>
+            <div style="margin-top:12px"><button class="btn" type="submit">Submit</button></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © <span id="yr"></span> TravelBloom — All rights reserved
+  </footer>
 
   <script src="travel_recommendation.js"></script>
+
 </body>
 </html>
